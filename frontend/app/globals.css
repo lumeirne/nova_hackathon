@@ -1,0 +1,250 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #0f172a;
+  --foreground: #f1f5f9;
+}
+
+body {
+  font-family: "Inter", system-ui, sans-serif;
+  background: var(--background);
+  color: var(--foreground);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Glassmorphism card */
+.glass-card {
+  background: rgba(30, 41, 59, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(99, 102, 241, 0.15);
+  border-radius: 16px;
+  transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+  border-color: rgba(99, 102, 241, 0.35);
+  box-shadow: 0 8px 32px rgba(99, 102, 241, 0.1);
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #818cf8, #e879f9, #818cf8);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientShift 4s ease infinite;
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Stat cards */
+.stat-card {
+  @apply glass-card p-6 flex flex-col gap-2;
+}
+
+.stat-card .stat-value {
+  @apply text-3xl font-bold tracking-tight;
+}
+
+.stat-card .stat-label {
+  @apply text-sm text-surface-400 font-medium uppercase tracking-wider;
+}
+
+/* Navigation */
+.nav-link {
+  @apply px-4 py-2 rounded-lg text-surface-400 font-medium transition-all duration-200;
+}
+
+.nav-link:hover {
+  @apply text-white bg-surface-800;
+}
+
+.nav-link.active {
+  @apply text-white bg-primary-600/20 border border-primary-500/30;
+}
+
+/* Priority badges */
+.priority-critical {
+  @apply bg-red-500/20 text-red-300 border border-red-500/30;
+}
+
+.priority-high {
+  @apply bg-orange-500/20 text-orange-300 border border-orange-500/30;
+}
+
+.priority-medium {
+  @apply bg-yellow-500/20 text-yellow-300 border border-yellow-500/30;
+}
+
+.priority-low {
+  @apply bg-green-500/20 text-green-300 border border-green-500/30;
+}
+
+/* Status badges */
+.status-open {
+  @apply bg-blue-500/20 text-blue-300 border border-blue-500/30;
+}
+
+.status-in-progress {
+  @apply bg-amber-500/20 text-amber-300 border border-amber-500/30;
+}
+
+.status-resolved {
+  @apply bg-emerald-500/20 text-emerald-300 border border-emerald-500/30;
+}
+
+/* Chat */
+.chat-bubble-user {
+  @apply bg-primary-600 text-white rounded-2xl rounded-br-md px-4 py-3;
+}
+
+.chat-bubble-bot {
+  @apply glass-card text-surface-200 rounded-2xl rounded-bl-md px-4 py-3;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(99, 102, 241, 0.3);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 102, 241, 0.5);
+}
+
+/* Leaflet overrides for dark theme */
+.leaflet-container {
+  border-radius: 12px;
+  background: #1e293b !important;
+}
+
+.leaflet-popup-content-wrapper {
+  background: rgba(30, 41, 59, 0.95) !important;
+  backdrop-filter: blur(12px);
+  color: #f1f5f9 !important;
+  border: 1px solid rgba(99, 102, 241, 0.2) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3) !important;
+}
+
+.leaflet-popup-tip {
+  background: rgba(30, 41, 59, 0.95) !important;
+}
+
+/* Loading shimmer */
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(30, 41, 59, 0.4) 0%,
+    rgba(51, 65, 85, 0.4) 50%,
+    rgba(30, 41, 59, 0.4) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ────────── Responsive Layout Fine-Tuning (Task 7.6) ────────── */
+
+/* Mobile-first base overrides */
+@media (max-width: 640px) {
+  /* Navbar */
+  .nav-link {
+    @apply px-2.5 py-1.5 text-xs;
+  }
+
+  /* Stat cards: stack vertically on mobile */
+  .stat-card .stat-value {
+    @apply text-2xl;
+  }
+
+  .stat-card .stat-label {
+    @apply text-xs;
+  }
+
+  /* Glass cards: tighter padding on mobile */
+  .glass-card {
+    border-radius: 12px;
+  }
+
+  /* Tables: allow horizontal scroll */
+  .table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Chat bubbles: smaller on mobile */
+  .chat-bubble-user,
+  .chat-bubble-bot {
+    @apply px-3 py-2 text-sm;
+    max-width: 90%;
+  }
+}
+
+/* Tablet breakpoint */
+@media (min-width: 641px) and (max-width: 1023px) {
+  .stat-card .stat-value {
+    @apply text-2xl;
+  }
+}
+
+/* Ensure text doesn't overflow containers */
+h1, h2, h3, p, span, td {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+/* Touch-friendly interactive elements */
+@media (pointer: coarse) {
+  button, select, input, a {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  select {
+    font-size: 16px; /* Prevents iOS zoom on focus */
+  }
+}
+
+/* Map page: stack sidebar below map on mobile */
+@media (max-width: 768px) {
+  .leaflet-container {
+    border-radius: 0 !important;
+  }
+}
+
+/* Print styles */
+@media print {
+  .glass-card {
+    background: white !important;
+    border: 1px solid #e2e8f0 !important;
+    backdrop-filter: none !important;
+    color: #1a202c !important;
+  }
+
+  nav {
+    display: none !important;
+  }
+}
+

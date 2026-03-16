@@ -1,0 +1,9 @@
+.env
+.vscode
+.venv
+*.db
+__pycache__
+*.pyc
+*.kiro
+claude_plan.md
+gpt_plan.md
